@@ -1,12 +1,18 @@
 [gd_scene format=3 uid="uid://debfwcr56g53d"]
 
+[ext_resource type="PackedScene" uid="uid://c72o34q6u5ws2" path="res://Scences/Hazard.tscn" id="1_80y6g"]
 [ext_resource type="PackedScene" uid="uid://t5ucjrvn8vqp" path="res://Scences/player.tscn" id="1_g6820"]
+[ext_resource type="Script" uid="uid://cd3aofrnl8q5b" path="res://Scripts/PlayerCamera.gd" id="3_7cn2w"]
 
 [node name="Main" type="Node2D" unique_id=2003147777]
 
 [node name="Player" parent="." unique_id=1152778003 instance=ExtResource("1_g6820")]
 position = Vector2(566, 307)
 
+[node name="Hazard" parent="." unique_id=1231560436 instance=ExtResource("1_80y6g")]
+position = Vector2(466, 350)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=965848604]
 position = Vector2(565, 310)
 zoom = Vector2(2, 2)
+script = ExtResource("3_7cn2w")
