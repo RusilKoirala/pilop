@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://t5ucjrvn8vqp"]
+
+[ext_resource type="Script" uid="uid://cs87jy8mncdwg" path="res://Scripts/player.gd" id="1_fdd1h"]
+[ext_resource type="Texture2D" uid="uid://cghfo48xt24ri" path="res://Assets/Tiles/tile_0096.png" id="2_njme2"]
+[ext_resource type="Texture2D" uid="uid://be0kmkn4h0l0d" path="res://icon.svg" id="3_njme2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4flbx"]
+radius = 5.0
+height = 14.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1152778003]
+scale = Vector2(2, 2)
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_fdd1h")
+
+[node name="Tile0096" type="Sprite2D" parent="." unique_id=1851599734]
+position = Vector2(0, -1)
+texture = ExtResource("2_njme2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1372586164]
+shape = SubResource("CapsuleShape2D_4flbx")
+
+[node name="WeaponPivot" type="Node2D" parent="." unique_id=389763450]
+
+[node name="Sprite2D" type="Sprite2D" parent="WeaponPivot" unique_id=965300054]
+position = Vector2(20, 0)
+scale = Vector2(0.1328125, 0.1328125)
+texture = ExtResource("3_njme2")
