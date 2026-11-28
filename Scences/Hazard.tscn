@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://c72o34q6u5ws2"]
+
+[ext_resource type="Script" uid="uid://ct54tag87f767" path="res://Scripts/hazard.gd" id="1_6gvd3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bldm"]
+
+[node name="Hazard" type="Area2D" unique_id=1231560436]
+script = ExtResource("1_6gvd3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1883994611]
+shape = SubResource("RectangleShape2D_6bldm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1262989774]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
