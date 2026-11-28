@@ -1,5 +1,8 @@
+class_name PlayerController
+
 extends CharacterBody2D
 
+@onready var player_sprite: Sprite2D = $Tile0096
 
 @export var move_speed: float = 180.0
 
@@ -14,6 +17,8 @@ var _last_good_pos := Vector2.ZERO
 var _is_dashing := false 
 var _dash_timer := 0.0
 var _dash_dir := Vector2.RIGHT
+
+var invulnerable := false
 
 var _dash_cd_timer := 0.0
 var dash_cooldown := 0.0
@@ -72,11 +77,16 @@ func _start_dash() -> void:
 		_dash_dir = to_mouse.normalized() if to_mouse.length() > 0.01 else Vector2.RIGHT
 	_is_dashing = true
 	_dash_timer = dash_duration
+	invulnerable = true
+	sprite_2d.modulate = Color(0.7,0.9 , 1)
+	player_sprite.modulate = Color(0.7,0.9 , 1)
 			
 
 func _end_dash() -> void:
 	_is_dashing  = false 
-	
+	invulnerable = false 
+	sprite_2d.modulate = Color.WHITE
+	player_sprite.modulate = Color.WHITE
 
 	
 func _update_dash(delta: float)-> void:
