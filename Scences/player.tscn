@@ -21,6 +21,12 @@ scale = Vector2(2, 2)
 collision_layer = 2
 collision_mask = 5
 script = ExtResource("1_fdd1h")
+move_speed = null
+attack_duration = null
+attack_cooldown = null
+dash_speed = null
+dash_duration = null
+dash_cooldown = null
 
 [node name="Tile0096" type="Sprite2D" parent="." unique_id=1851599734]
 position = Vector2(0, -1)
@@ -45,6 +51,12 @@ metadata/_custom_type_script = "uid://rq1gcjcwg812"
 position = Vector2(17, 0)
 rotation = 0.00046279473
 shape = SubResource("RectangleShape2D_co2rn")
+
+[node name="AttackHitbox" type="Area2D" parent="WeaponPivot" unique_id=1541289760]
+
+[node name="HitboxComponent" type="Area2D" parent="WeaponPivot/AttackHitbox" unique_id=1708794616]
+script = ExtResource("4_yfn50")
+metadata/_custom_type_script = "uid://rq1gcjcwg812"
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=216297013]
 script = ExtResource("4_5xvqy")

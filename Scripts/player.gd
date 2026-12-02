@@ -13,6 +13,14 @@ extends CharacterBody2D
 var _last_good_pos := Vector2.ZERO
 
 
+
+@onready var attack_hitbox: HitboxComponent = $WeaponPivot/AttackHitbox
+
+@export var attack_duration: float = 0.12
+@export var attack_cooldown:float = 0.35
+
+var _attack_cd := 0.0
+
 @export var  dash_speed: float = 520.0
 @export var dash_duration: float = 0.14
 
@@ -26,12 +34,15 @@ var _dash_cd_timer := 0.0
 @export var dash_cooldown: float = 0.6
 
 
+
+
 var _base_sprite_scale := Vector2.ONE
 var _bob_time := 0.0
 
 func _physics_process(delta: float) -> void:
 	_update_aim()
 	_update_dash(delta)
+	_update_attack(delta)
 	_update_body_juice(delta, _get_move_input().length() > 0.1)
 	
 	if _is_dashing:
@@ -51,6 +62,7 @@ func _physics_process(delta: float) -> void:
 
 func _ready() -> void:
 	_last_good_pos = global_position
+	attack_hitbox.source_node = self
 
 
 
@@ -124,3 +136,20 @@ func _update_body_juice(delta: float, moving: bool)-> void:
 	var amp := 1.6 if moving else 0.8
 	_bob_time += delta*freq
 	player_sprite.position.y = sin(_bob_time) * amp
+	
+func _update_attack(delta: float)-> void:
+	if _attack_cd > 0.0:
+		_attack_cd -= delta
+		return
+	if Input.is_action_just_pressed("quick_attack"):
+		_do_attack()
+
+func _do_attack() -> void:
+	_attack_cd = attack_cooldown
+	attack_cooldown.set_deferred("monitorable", true)
+	var tw := create_tween()
+	sprite_2d.rotation = -0.8
+	tw.tween_property(sprite_2d, "rotation", 0.8, attack_duration)
+	tw.tween_property(sprite_2d, "rotation", 0.0, 0.08)
+	await get_tree().create_timer(attack_duration).timeout
+	attack_hitbox.set_deffered("monitorable", false)
