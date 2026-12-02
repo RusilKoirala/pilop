@@ -23,7 +23,7 @@ var _dash_dir := Vector2.RIGHT
 var invulnerable := false
 
 var _dash_cd_timer := 0.0
-var dash_cooldown := 0.0
+@export var dash_cooldown: float = 0.6
 
 
 var _base_sprite_scale := Vector2.ONE
@@ -96,6 +96,7 @@ func _end_dash() -> void:
 	sprite_2d.modulate = Color.WHITE
 	player_sprite.modulate = Color.WHITE
 	hurtbox.invulnerable = false
+	_dash_cd_timer = dash_cooldown
 
 	
 func _update_dash(delta: float)-> void:
