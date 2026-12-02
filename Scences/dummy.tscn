@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://eidp62hhyjq4"]
+
+[ext_resource type="Script" uid="uid://by1odat270ad3" path="res://Scences/dummy.gd" id="1_cqtvm"]
+[ext_resource type="Texture2D" uid="uid://dval3ex0tux8g" path="res://Assets/Tiles/tile_0109.png" id="1_lfa10"]
+[ext_resource type="Script" uid="uid://biyr3dna4amn8" path="res://Scripts/HealthComponent.gd" id="3_i1adn"]
+[ext_resource type="Script" uid="uid://sfnjrrnmuprb" path="res://Scripts/HurtboxComponent.gd" id="4_6gdpn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6bldm"]
+radius = 5.0
+height = 16.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bldm"]
+size = Vector2(14, 15.5)
+
+[node name="Dummy" type="CharacterBody2D" unique_id=889676089]
+scale = Vector2(2, 2)
+script = ExtResource("1_cqtvm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=408635597]
+texture = ExtResource("1_lfa10")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2027249331]
+shape = SubResource("CapsuleShape2D_6bldm")
+
+[node name="Health" type="Node" parent="." unique_id=2009239914]
+script = ExtResource("3_i1adn")
+metadata/_custom_type_script = "uid://biyr3dna4amn8"
+
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=378435813]
+script = ExtResource("4_6gdpn")
+metadata/_custom_type_script = "uid://sfnjrrnmuprb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=763748368]
+position = Vector2(0, 0.25)
+shape = SubResource("RectangleShape2D_6bldm")

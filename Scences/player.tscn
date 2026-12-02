@@ -3,10 +3,18 @@
 [ext_resource type="Script" uid="uid://cs87jy8mncdwg" path="res://Scripts/player.gd" id="1_fdd1h"]
 [ext_resource type="Texture2D" uid="uid://cghfo48xt24ri" path="res://Assets/Tiles/tile_0096.png" id="2_njme2"]
 [ext_resource type="Texture2D" uid="uid://c5crvkkvdrcxh" path="res://Assets/Tiles/tile_0105.png" id="3_njme2"]
+[ext_resource type="Script" uid="uid://sfnjrrnmuprb" path="res://Scripts/HurtboxComponent.gd" id="4_5xvqy"]
+[ext_resource type="Script" uid="uid://rq1gcjcwg812" path="res://Scripts/HitboxComponent.gd" id="4_yfn50"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4flbx"]
 radius = 5.0
 height = 14.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_co2rn"]
+size = Vector2(14, 14.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6bldm"]
+size = Vector2(11, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=1152778003]
 scale = Vector2(2, 2)
@@ -28,3 +36,19 @@ position = Vector2(17, 0)
 rotation = 1.5707964
 scale = Vector2(0.75, 0.75)
 texture = ExtResource("3_njme2")
+
+[node name="HitboxComponent" type="Area2D" parent="WeaponPivot" unique_id=1395166756]
+script = ExtResource("4_yfn50")
+metadata/_custom_type_script = "uid://rq1gcjcwg812"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/HitboxComponent" unique_id=1001304701]
+position = Vector2(17, 0)
+rotation = 0.00046279473
+shape = SubResource("RectangleShape2D_co2rn")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=216297013]
+script = ExtResource("4_5xvqy")
+metadata/_custom_type_script = "uid://sfnjrrnmuprb"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=881043669]
+shape = SubResource("RectangleShape2D_6bldm")

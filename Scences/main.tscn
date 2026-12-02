@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c72o34q6u5ws2" path="res://Scences/Hazard.tscn" id="1_80y6g"]
 [ext_resource type="PackedScene" uid="uid://t5ucjrvn8vqp" path="res://Scences/player.tscn" id="1_g6820"]
 [ext_resource type="Script" uid="uid://cd3aofrnl8q5b" path="res://Scripts/PlayerCamera.gd" id="3_7cn2w"]
+[ext_resource type="PackedScene" uid="uid://eidp62hhyjq4" path="res://Scences/dummy.tscn" id="4_4bauf"]
 
 [node name="Main" type="Node2D" unique_id=2003147777]
 
@@ -17,3 +18,6 @@ position = Vector2(565, 310)
 zoom = Vector2(2, 2)
 script = ExtResource("3_7cn2w")
 target_path = NodePath("../Player")
+
+[node name="Dummy" parent="." unique_id=889676089 instance=ExtResource("4_4bauf")]
+position = Vector2(394, 314)

@@ -2,6 +2,8 @@ class_name PlayerController
 
 extends CharacterBody2D
 
+
+@onready var hurtbox: HurtboxComponent = $Hurtbox
 @onready var player_sprite: Sprite2D = $Tile0096
 
 @export var move_speed: float = 180.0
@@ -23,9 +25,14 @@ var invulnerable := false
 var _dash_cd_timer := 0.0
 var dash_cooldown := 0.0
 
+
+var _base_sprite_scale := Vector2.ONE
+var _bob_time := 0.0
+
 func _physics_process(delta: float) -> void:
 	_update_aim()
 	_update_dash(delta)
+	_update_body_juice(delta, _get_move_input().length() > 0.1)
 	
 	if _is_dashing:
 		velocity = _dash_dir * dash_speed
@@ -77,6 +84,7 @@ func _start_dash() -> void:
 		_dash_dir = to_mouse.normalized() if to_mouse.length() > 0.01 else Vector2.RIGHT
 	_is_dashing = true
 	_dash_timer = dash_duration
+	hurtbox.invulnerable = true
 	invulnerable = true
 	sprite_2d.modulate = Color(0.7,0.9 , 1)
 	player_sprite.modulate = Color(0.7,0.9 , 1)
@@ -87,6 +95,7 @@ func _end_dash() -> void:
 	invulnerable = false 
 	sprite_2d.modulate = Color.WHITE
 	player_sprite.modulate = Color.WHITE
+	hurtbox.invulnerable = false
 
 	
 func _update_dash(delta: float)-> void:
@@ -105,3 +114,12 @@ func get_dash_ratio()-> float:
 	if dash_cooldown <= 0.0:
 		return 1.0
 	return clamp(1.0 - _dash_cd_timer / dash_cooldown, 0.0 , 1.0)
+
+
+func _update_body_juice(delta: float, moving: bool)-> void:
+	if _is_dashing:
+		return
+	var freq := 13.0 if moving else 3.0
+	var amp := 1.6 if moving else 0.8
+	_bob_time += delta*freq
+	player_sprite.position.y = sin(_bob_time) * amp
