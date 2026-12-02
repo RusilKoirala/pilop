@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cn64ayavx55vi"]
+
+[ext_resource type="Texture2D" uid="uid://0nlnaiwlsw7p" path="res://Assets/Tiles/tile_0086.png" id="1_xfqj5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6bldm"]
+radius = 12.0
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_co2rn"]
+radius = 12.0
+height = 34.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dkqky"]
+radius = 12.0
+height = 32.0
+
+[node name="enemy" type="CharacterBody2D" unique_id=1843045311]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1386944129]
+scale = Vector2(2, 2)
+texture = ExtResource("1_xfqj5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1818709644]
+shape = SubResource("CapsuleShape2D_6bldm")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=942012740]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1885699220]
+shape = SubResource("CapsuleShape2D_co2rn")
+
+[node name="ContactHitbox" type="Area2D" parent="." unique_id=665866734]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox" unique_id=1879469567]
+shape = SubResource("CapsuleShape2D_dkqky")
