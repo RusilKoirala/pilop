@@ -27,6 +27,8 @@ script = ExtResource("3_i1adn")
 metadata/_custom_type_script = "uid://biyr3dna4amn8"
 
 [node name="HurtboxComponent" type="Area2D" parent="." unique_id=378435813]
+collision_layer = 0
+collision_mask = 16
 script = ExtResource("4_6gdpn")
 metadata/_custom_type_script = "uid://sfnjrrnmuprb"
 

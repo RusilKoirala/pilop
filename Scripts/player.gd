@@ -6,6 +6,9 @@ extends CharacterBody2D
 @onready var hurtbox: HurtboxComponent = $Hurtbox
 @onready var player_sprite: Sprite2D = $Tile0096
 
+
+@onready var health: HealthComponent = $Health
+
 @export var move_speed: float = 180.0
 
 @onready var sprite_2d: Sprite2D = $WeaponPivot/Sprite2D
@@ -20,6 +23,7 @@ var _last_good_pos := Vector2.ZERO
 @export var attack_cooldown:float = 0.35
 
 var _attack_cd := 0.0
+var _sword_base_rot := 0.0
 
 @export var  dash_speed: float = 520.0
 @export var dash_duration: float = 0.14
@@ -62,10 +66,31 @@ func _physics_process(delta: float) -> void:
 
 func _ready() -> void:
 	_last_good_pos = global_position
+	add_to_group("player")
 	attack_hitbox.source_node = self
+	attack_hitbox.monitorable = false
+	_sword_base_rot = sprite_2d.rotation
+	hurtbox.hurt.connect(_on_hurt)
+	health.died.connect(_on_died)
 
 
 
+func _on_hurt(_amount: float, _source) -> void:
+	hurtbox.invulnerable = true
+	player_sprite.modulate = Color(1,0.4,0.4)
+	var cam := get_viewport().get_camera_2d()
+	if cam and cam.has_method("add_trauma"):
+		cam.add_trauma(0.4)
+	await  get_tree().create_timer(0.5).timeout
+	player_sprite.modulate = Color.WHITE
+	if not _is_dashing:
+		hurtbox.invulnerable = false
+
+
+func _on_died()-> void:
+	set_physics_process(false)
+	hide()
+	
 func _get_move_input() -> Vector2:
 	var v:= Vector2(
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
@@ -146,10 +171,10 @@ func _update_attack(delta: float)-> void:
 
 func _do_attack() -> void:
 	_attack_cd = attack_cooldown
-	attack_cooldown.set_deferred("monitorable", true)
+	attack_hitbox.set_deferred("monitorable", true)
 	var tw := create_tween()
-	sprite_2d.rotation = -0.8
-	tw.tween_property(sprite_2d, "rotation", 0.8, attack_duration)
-	tw.tween_property(sprite_2d, "rotation", 0.0, 0.08)
+	sprite_2d.rotation = _sword_base_rot - 0.8
+	tw.tween_property(sprite_2d, "rotation", _sword_base_rot + 0.8, attack_duration)
+	tw.tween_property(sprite_2d, "rotation", _sword_base_rot, 0.08)
 	await get_tree().create_timer(attack_duration).timeout
-	attack_hitbox.set_deffered("monitorable", false)
+	attack_hitbox.set_deferred("monitorable", false)

@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://cd3aofrnl8q5b" path="res://Scripts/PlayerCamera.gd" id="3_7cn2w"]
 [ext_resource type="PackedScene" uid="uid://eidp62hhyjq4" path="res://Scences/dummy.tscn" id="4_4bauf"]
 
+[ext_resource type="Script" uid="uid://bhhn6v5prer5e" path="res://Scripts/wave_spawber.gd" id="5_wave"]
+[ext_resource type="PackedScene" uid="uid://cn64ayavx55vi" path="res://Scences/enemy.tscn" id="6_enemy"]
+
 [node name="Main" type="Node2D" unique_id=2003147777]
 
 [node name="Player" parent="." unique_id=1152778003 instance=ExtResource("1_g6820")]
@@ -21,3 +24,7 @@ target_path = NodePath("../Player")
 
 [node name="Dummy" parent="." unique_id=889676089 instance=ExtResource("4_4bauf")]
 position = Vector2(394, 314)
+
+[node name="WaveSpawner" type="Node2D" parent="." unique_id=1777000001]
+script = ExtResource("5_wave")
+enemy_scene = ExtResource("6_enemy")

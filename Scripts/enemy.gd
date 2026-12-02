@@ -34,8 +34,8 @@ func _physics_process(delta: float) -> void:
 func _on_hurt(_amount: float, source)-> void:
 	if source is Node2D:
 		_knockback = source.global_position.direction_to(global_position)* 250.0
-		sprite.modulate = Color(3,3,3)
-		create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.12)
+	sprite.modulate = Color(3,3,3)
+	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.12)
 
 func _on_died() -> void:
 	queue_free()

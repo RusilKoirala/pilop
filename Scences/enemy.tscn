@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://cn64ayavx55vi"]
 
 [ext_resource type="Texture2D" uid="uid://0nlnaiwlsw7p" path="res://Assets/Tiles/tile_0086.png" id="1_xfqj5"]
+[ext_resource type="Script" uid="uid://bmtt2uhsvwfyy" path="res://Scripts/enemy.gd" id="2_enemy"]
+[ext_resource type="Script" uid="uid://biyr3dna4amn8" path="res://Scripts/HealthComponent.gd" id="3_hp"]
+[ext_resource type="Script" uid="uid://sfnjrrnmuprb" path="res://Scripts/HurtboxComponent.gd" id="4_hurt"]
+[ext_resource type="Script" uid="uid://rq1gcjcwg812" path="res://Scripts/HitboxComponent.gd" id="5_hit"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6bldm"]
 radius = 12.0
@@ -15,6 +19,7 @@ radius = 12.0
 height = 32.0
 
 [node name="enemy" type="CharacterBody2D" unique_id=1843045311]
+script = ExtResource("2_enemy")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1386944129]
 scale = Vector2(2, 2)
@@ -23,12 +28,23 @@ texture = ExtResource("1_xfqj5")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1818709644]
 shape = SubResource("CapsuleShape2D_6bldm")
 
+[node name="Health" type="Node" parent="." unique_id=1843045400]
+script = ExtResource("3_hp")
+max_health = 30.0
+
 [node name="Hurtbox" type="Area2D" parent="." unique_id=942012740]
+collision_layer = 0
+collision_mask = 16
+script = ExtResource("4_hurt")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1885699220]
 shape = SubResource("CapsuleShape2D_co2rn")
 
-[node name="ContactHitbox" type="Area2D" parent="." unique_id=665866734]
+[node name="ContactHitbox" type="Area2D" parent="." groups=["hitbox"] unique_id=665866734]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hit")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox" unique_id=1879469567]
 shape = SubResource("CapsuleShape2D_dkqky")
