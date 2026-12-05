@@ -32,7 +32,7 @@ func _ready() -> void:
 	load_game()
 
 func add_gold(amount: int)-> void:
-	var g := int(round(amount * (1.0 * perm.gold_gain * 0.2)))
+	var g := int(round(amount * (1.0 + perm.gold_gain * 0.2)))
 	run_gold += g
 	gold += g
 

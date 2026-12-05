@@ -38,3 +38,5 @@ func _take_hit(area: Area2D) -> void:
 	if health:
 		health.damage(incoming)
 	hurt.emit(incoming, area.source_node)
+	if area.has_method("on_hit"):
+		area.on_hit()

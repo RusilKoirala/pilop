@@ -18,6 +18,7 @@ var _last_good_pos := Vector2.ZERO
 
 
 @onready var attack_hitbox: HitboxComponent = $WeaponPivot/AttackHitbox
+@onready var attack_shape: CollisionShape2D = $WeaponPivot/AttackHitbox/CollisionShape2D
 
 @export var attack_duration: float = 0.12
 @export var attack_cooldown:float = 0.35
@@ -69,7 +70,8 @@ func _ready() -> void:
 	_last_good_pos = global_position
 	add_to_group("player")
 	attack_hitbox.source_node = self
-	attack_hitbox.monitorable = false
+	attack_hitbox.monitorable = true
+	attack_shape.disabled = true
 	_sword_base_rot = sprite_2d.rotation
 	hurtbox.hurt.connect(_on_hurt)
 	health.died.connect(_on_died)
@@ -177,10 +179,10 @@ func _update_attack(delta: float)-> void:
 
 func _do_attack() -> void:
 	_attack_cd = attack_cooldown
-	attack_hitbox.set_deferred("monitorable", true)
+	attack_shape.set_deferred("disabled", false)
 	var tw := create_tween()
 	sprite_2d.rotation = _sword_base_rot - 0.8
 	tw.tween_property(sprite_2d, "rotation", _sword_base_rot + 0.8, attack_duration)
 	tw.tween_property(sprite_2d, "rotation", _sword_base_rot, 0.08)
 	await get_tree().create_timer(attack_duration).timeout
-	attack_hitbox.set_deferred("monitorable", false)
+	attack_shape.set_deferred("disabled", true)

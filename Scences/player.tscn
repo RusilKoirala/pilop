@@ -42,12 +42,12 @@ texture = ExtResource("3_njme2")
 collision_layer = 16
 collision_mask = 0
 monitoring = false
-monitorable = false
 script = ExtResource("4_yfn50")
 metadata/_custom_type_script = "uid://rq1gcjcwg812"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WeaponPivot/AttackHitbox" unique_id=1001304701]
 position = Vector2(19.5, 0)
+disabled = true
 shape = SubResource("RectangleShape2D_co2rn")
 
 [node name="Health" type="Node" parent="." unique_id=1700000001]

@@ -3,11 +3,17 @@
 [ext_resource type="Script" uid="uid://ciqtxpbky8hw4" path="res://Scences/health_pickup.gd" id="1_7hkx2"]
 [ext_resource type="Texture2D" uid="uid://15yriccv4qjo" path="res://Assets/Tiles/tile_0114.png" id="1_uw516"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_pick"]
+radius = 7.0
+
 [node name="HealthPickup" type="Area2D" unique_id=2134595741]
 scale = Vector2(2, 2)
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_7hkx2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=953400946]
 texture = ExtResource("1_uw516")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=757464611]
+shape = SubResource("CircleShape2D_pick")

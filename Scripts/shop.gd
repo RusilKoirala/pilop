@@ -26,8 +26,8 @@ func _refresh() -> void:
 		c.queue_free()
 	var title := Label.new()
 	title.text = "Gold: %d Best Wave: %d" % [GameData.gold, GameData.best_wave]
-	_box.add_spacer(title)
-	for key in GameData.PERM_CONST:
+	_box.add_child(title)
+	for key in GameData.PERM_COST:
 		var b := Button.new()
 		var lvl: int = GameData.perm[key] 
 		if lvl >= GameData.PERM_MAX:
@@ -35,7 +35,7 @@ func _refresh() -> void:
 		else: 
 			b.text = "%s Lv %d - %d gold"% [GameData.PERM_NAMES[key], lvl, GameData.cost_of(key)]
 		b.disabled = not GameData.can_buy(key)
-		b.pressed.connect(_on_buy.blind(key))
+		b.pressed.connect(_on_buy.bind(key))
 		_box.add_child(b)
 	var play := Button.new()
 	play.text = "Play Again"

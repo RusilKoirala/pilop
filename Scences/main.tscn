@@ -51,6 +51,7 @@ texture = ExtResource("3_x60gc")
 11:2/0 = 0
 0:3/0 = 0
 1:3/0 = 0
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:3/0 = 0
 3:3/0 = 0
 4:3/0 = 0
@@ -71,8 +72,10 @@ texture = ExtResource("3_x60gc")
 7:4/0 = 0
 8:4/0 = 0
 9:4/0 = 0
+9:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 10:4/0 = 0
 11:4/0 = 0
+11:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 0:5/0 = 0
 1:5/0 = 0
 2:5/0 = 0
@@ -146,7 +149,12 @@ texture = ExtResource("3_x60gc")
 10:10/0 = 0
 11:10/0 = 0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bottom"]
+size = Vector2(1200, 32)
+
 [sub_resource type="TileSet" id="TileSet_6bldm"]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
 sources/1 = SubResource("TileSetAtlasSource_62xjx")
 
 [node name="Main" type="Node2D" unique_id=2003147777]
@@ -162,12 +170,6 @@ tile_set = SubResource("TileSet_6bldm")
 
 [node name="Player" parent="." unique_id=1152778003 instance=ExtResource("1_g6820")]
 position = Vector2(566, 307)
-move_speed = null
-attack_duration = null
-attack_cooldown = null
-dash_speed = null
-dash_duration = null
-dash_cooldown = null
 
 [node name="Hazard" parent="." unique_id=1231560436 instance=ExtResource("1_80y6g")]
 position = Vector2(466, 350)
@@ -180,6 +182,12 @@ target_path = NodePath("../Player")
 
 [node name="Dummy" parent="." unique_id=889676089 instance=ExtResource("4_4bauf")]
 position = Vector2(394, 314)
+
+[node name="BottomWall" type="StaticBody2D" parent="." unique_id=1777000003]
+position = Vector2(576, 656)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BottomWall" unique_id=1777000004]
+shape = SubResource("RectangleShape2D_bottom")
 
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=1777000001]
 script = ExtResource("5_wave")

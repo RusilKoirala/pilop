@@ -15,6 +15,8 @@ extends CharacterBody2D
 const PICKUP := preload("res://Scences/health_pickup.tscn")
 
 @export var drop_chance: float = 0.25
+@export var gold_value: int = 1
+@export var separation: float = 40.0
 
 var target: Node2D
 var _knockback := Vector2.ZERO
@@ -29,14 +31,30 @@ func _ready()-> void:
 	health.died.connect(_on_died)
 
 func _physics_process(delta: float) -> void:
-	var chase := Vector2.ZERO
+	var move := Vector2.ZERO
 	if is_instance_valid(target):
-		chase = global_position.direction_to(target.global_position)* speed
-		sprite.flip_h = target.global_position.x < global_position.x 
+		move = _get_move(delta)
+		sprite.flip_h = target.global_position.x < global_position.x
 	_knockback = _knockback.move_toward(Vector2.ZERO, knockback_friction * delta)
-	velocity = chase + _knockback
+	velocity = move + _push_away() + _knockback
 	move_and_slide()
-		
+
+
+func _get_move(_delta: float) -> Vector2:
+	return global_position.direction_to(target.global_position) * speed
+
+
+func _push_away() -> Vector2:
+	var push := Vector2.ZERO
+	for e in get_tree().get_nodes_in_group("enemies"):
+		if e == self:
+			continue
+		var d: Vector2 = global_position - e.global_position
+		var dist := d.length()
+		if dist > 0.01 and dist < separation:
+			push += d / dist * (separation - dist)
+	return push * 3.0
+
 func _on_hurt(_amount: float, source)-> void:
 	if source is Node2D:
 		_knockback = source.global_position.direction_to(global_position)* 250.0
@@ -46,6 +64,7 @@ func _on_hurt(_amount: float, source)-> void:
 
 
 func _on_died() -> void:
+	GameData.add_gold(gold_value)
 	if randf() < drop_chance:
 		var p := PICKUP.instantiate()
 		p.global_position = global_position
