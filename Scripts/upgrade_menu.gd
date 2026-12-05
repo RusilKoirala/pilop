@@ -8,7 +8,7 @@ var upgrades := [
 	{"name": "+20 Max HP", "fn":func(p):p.health.set_max_health(p.health.max_health + 20, true)},
 	{"name":"+15% Speed", "fn":func(p):p.move_speed *= 1.15},
 	{"name": "+5 Damage", "fn":func(p): p.attack_hitbox.damage += 5},
-	{"name":"Faster Attack", "fn": func(p): p.attack_cooldown +=0.8},
+	{"name":"Faster Attack", "fn": func(p): p.attack_cooldown *= 0.85},
 	{"name":"Dash Cooldown -20%", "fn":func(p): p.dash_cooldown *= 0.8},
 	{"name":"Heal full", "fn":func(p): p.health.heal(9999)}
 ]
@@ -18,6 +18,7 @@ var upgrades := [
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	
 func open() -> void:
@@ -35,7 +36,8 @@ func open() -> void:
 	
 func _pick(up)-> void:
 	var p = get_tree().get_first_node_in_group("player")
-	up.fn.call(p)
+	if p:
+		up.fn.call(p)
 	hide()
 	get_tree().paused = false
 	chosen.emit()

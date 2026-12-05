@@ -11,11 +11,15 @@ extends CanvasLayer
 var player: PlayerController
 
 func _ready() -> void:
-	await  get_tree().get_first_node_in_group("player")
+	await get_tree().process_frame
+	player = get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
 	var hp: HealthComponent = player.health
 	hp_bar.max_value = hp.max_health
 	hp_bar.value = hp.current_health
 	hp.damaged.connect(_on_hp_changed)
+	hp.healed.connect(_on_hp_changed)
 	
 	var spawner = get_tree().current_scene.get_node_or_null("WaveSpawner")
 	if spawner:

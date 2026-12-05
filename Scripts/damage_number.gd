@@ -7,9 +7,9 @@ static func spawn(parent: Node, pos: Vector2, amount:float, color:= Color.WHITE)
 	l.text = str(int(amount))
 	l.modulate = color
 	l.z_index = 100
-	l.add_theme_color_override("font",load("res://Assets/Fonts/Silkscreen-Bold.ttf"))
-	l.add_theme_color_override("font_size", 14)
-	parent.add_child(1)
+	l.add_theme_font_override("font", load("res://Assets/Fonts/Silkscreen-Bold.ttf"))
+	l.add_theme_font_size_override("font_size", 14)
+	parent.add_child(l)
 	l.global_position = pos + Vector2(randf_range(-8,8), -20)
 	l._animate()
 	

@@ -7,6 +7,7 @@ extends CanvasLayer
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
 	restart_btn.pressed.connect(_on_restart)
 	
