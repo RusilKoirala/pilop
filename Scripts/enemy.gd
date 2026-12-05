@@ -11,8 +11,14 @@ extends CharacterBody2D
 @onready var contact_hitbox: HitboxComponent = $ContactHitbox
 
 
+
+const PICKUP := preload("res://Scences/health_pickup.tscn")
+
+@export var drop_chance: float = 0.25
+
 var target: Node2D
 var _knockback := Vector2.ZERO
+
 
 
 func _ready()-> void:
@@ -35,7 +41,13 @@ func _on_hurt(_amount: float, source)-> void:
 	if source is Node2D:
 		_knockback = source.global_position.direction_to(global_position)* 250.0
 	sprite.modulate = Color(3,3,3)
+	DamageNumber.spawn(get_tree().current_scene,global_position, _amount, Color(1,0.9,0.3))
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.12)
 
+
 func _on_died() -> void:
+	if randf() < drop_chance:
+		var p := PICKUP.instantiate()
+		p.global_position = global_position
+		get_tree().current_scene.add_child.call_deferred(p)
 	queue_free()

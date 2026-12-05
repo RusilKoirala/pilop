@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://4r8d8wblbj8y"]
+
+[ext_resource type="Script" uid="uid://ciqtxpbky8hw4" path="res://Scences/health_pickup.gd" id="1_7hkx2"]
+[ext_resource type="Texture2D" uid="uid://15yriccv4qjo" path="res://Assets/Tiles/tile_0114.png" id="1_uw516"]
+
+[node name="HealthPickup" type="Area2D" unique_id=2134595741]
+scale = Vector2(2, 2)
+script = ExtResource("1_7hkx2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=953400946]
+texture = ExtResource("1_uw516")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=757464611]

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c72o34q6u5ws2" path="res://Scences/Hazard.tscn" id="1_80y6g"]
 [ext_resource type="PackedScene" uid="uid://t5ucjrvn8vqp" path="res://Scences/player.tscn" id="1_g6820"]
 [ext_resource type="PackedScene" uid="uid://308g2x4k86b2" path="res://Scences/hud.tscn" id="1_s1s6e"]
+[ext_resource type="PackedScene" uid="uid://bwnberm1hj45i" path="res://Scences/death_screen.tscn" id="2_xehjk"]
 [ext_resource type="Script" uid="uid://cd3aofrnl8q5b" path="res://Scripts/PlayerCamera.gd" id="3_7cn2w"]
 [ext_resource type="PackedScene" uid="uid://eidp62hhyjq4" path="res://Scences/dummy.tscn" id="4_4bauf"]
 [ext_resource type="Script" uid="uid://bhhn6v5prer5e" path="res://Scripts/wave_spawber.gd" id="5_wave"]
@@ -11,6 +12,8 @@
 [node name="Main" type="Node2D" unique_id=2003147777]
 
 [node name="hud" parent="." unique_id=663148731 instance=ExtResource("1_s1s6e")]
+
+[node name="DeathScreen" parent="." unique_id=619744744 instance=ExtResource("2_xehjk")]
 
 [node name="Player" parent="." unique_id=1152778003 instance=ExtResource("1_g6820")]
 position = Vector2(566, 307)

@@ -76,6 +76,7 @@ func _ready() -> void:
 
 
 func _on_hurt(_amount: float, _source) -> void:
+	DamageNumber.spawn(get_tree().current_scene,global_position, _amount, Color(1,0.9,0.3))
 	hurtbox.invulnerable = true
 	player_sprite.modulate = Color(1,0.4,0.4)
 	var cam := get_viewport().get_camera_2d()
@@ -90,6 +91,10 @@ func _on_hurt(_amount: float, _source) -> void:
 func _on_died()-> void:
 	set_physics_process(false)
 	hide()
+	var spawner = get_tree().current_scene.get_node_or_null("WaveSpawner")
+	var wave: int = spawner.wave if spawner else  0
+	await  get_tree().create_timer(0.6).timeout
+	get_tree().current_scene.get_node("DeathScreen").show_death(wave)
 	
 func _get_move_input() -> Vector2:
 	var v:= Vector2(

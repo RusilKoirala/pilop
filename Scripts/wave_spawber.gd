@@ -13,6 +13,12 @@ func _ready() -> void:
 	pass
  
 func _process(delta: float) -> void:
+	await  get_tree().create_timer(1.0).timeout
+	var menu= get_tree().current_scene.get_node_or_null("UpgradeMenu")
+	
+	if menu and wave > 0:
+		menu.open()
+		await menu.chosen
 	if _spawning:
 		return
 	if get_tree().get_nodes_in_group("enemies").is_empty():

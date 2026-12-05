@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://wyudb7u3lrno"]
+
+[ext_resource type="Script" uid="uid://mfmamysunbe" path="res://Scripts/upgrade_menu.gd" id="1_kwkk1"]
+
+[node name="UpgradeMenu" type="CanvasLayer" unique_id=770423241]
+script = ExtResource("1_kwkk1")
+
+[node name="Center" type="CenterContainer" parent="." unique_id=978188134]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBox" type="HBoxContainer" parent="Center" unique_id=1636739475]
+layout_mode = 2
+
+[node name="Btn1" type="Button" parent="Center/HBox" unique_id=13913986]
+layout_mode = 2
+
+[node name="Btn2" type="Button" parent="Center/HBox" unique_id=1320346167]
+layout_mode = 2
+
+[node name="Btn3" type="Button" parent="Center/HBox" unique_id=48397227]
+layout_mode = 2
