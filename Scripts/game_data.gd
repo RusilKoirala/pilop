@@ -13,7 +13,7 @@ const PERM_NAMES :=  {
 }
 
 
-const PERM_CONST :=  {
+const PERM_COST :=  {
 	"max_hp": 30,
 	"damage": 40,
 	"speed": 35,
@@ -27,7 +27,7 @@ var run_gold := 0
 var perm := {}
 
 func _ready() -> void:
-	for k in PERM_CONST:
+	for k in PERM_COST:
 		perm[k]=0
 	load_game()
 
@@ -44,7 +44,7 @@ func end_run(wave:int)-> void:
 
 
 func cost_of(key: String)-> int:
-	return int(PREM_COST[key] * pow(1.5, perm[key]))
+	return int(PERM_COST[key] * pow(1.5, perm[key]))
 
 
 func can_buy(key: String) -> bool:
