@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://eidp62hhyjq4" path="res://Scences/dummy.tscn" id="4_4bauf"]
 [ext_resource type="Script" uid="uid://bhhn6v5prer5e" path="res://Scripts/wave_spawber.gd" id="5_wave"]
 [ext_resource type="PackedScene" uid="uid://cn64ayavx55vi" path="res://Scences/enemy.tscn" id="6_enemy"]
+[ext_resource type="PackedScene" uid="uid://wyudb7u3lrno" path="res://Scences/upgrade_menu.tscn" id="7_upg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_62xjx"]
 texture = ExtResource("3_x60gc")
@@ -183,3 +184,5 @@ position = Vector2(394, 314)
 [node name="WaveSpawner" type="Node2D" parent="." unique_id=1777000001]
 script = ExtResource("5_wave")
 enemy_scene = ExtResource("6_enemy")
+
+[node name="UpgradeMenu" parent="." unique_id=1777000002 instance=ExtResource("7_upg")]
