@@ -65,6 +65,7 @@ func _physics_process(delta: float) -> void:
 		velocity = Vector2.ZERO
 
 func _ready() -> void:
+	GameData.apply_to_player(self)
 	_last_good_pos = global_position
 	add_to_group("player")
 	attack_hitbox.source_node = self
