@@ -4,20 +4,23 @@ extends CanvasLayer
 @onready var wave_text: Label = $Panel/Center/VBox/WaveText
 @onready var restart_btn: Button = $Panel/Center/VBox/RestartBtn
 
-
+const Shop := preload("res://Scripts/shop.gd")
 
 func _ready() -> void:
 	hide()
 	restart_btn.pressed.connect(_on_restart)
 	
 func show_death(wave: int)-> void:
-	wave_text.text = "You reached wave %d" % wave
+	GameData.end_run(wave)
+	wave_text.text = "You have reached %d\nGold: %d" % [wave, GameData.gold]
 	show()
 	get_tree().paused = true
 	
+	
+	
 func _on_restart() -> void:
-	get_tree().paused = false
-	get_tree().reload_current_scene()
+	hide()
+	get_tree().current_scene.add_child(Shop.new())
 	
 func _unhandled_input(event: InputEvent) -> void:
 	if visible and event.is_action_pressed("ui_accept"):
