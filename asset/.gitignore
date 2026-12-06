@@ -1,8 +1,0 @@
-# Godot 4
-.godot/
-/android/
-*.tmp
-# Exported builds
-/builds/
-*.exe
-*.pck
