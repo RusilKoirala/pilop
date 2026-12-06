@@ -12,6 +12,7 @@ extends CharacterBody2D
 
 
 
+
 const PICKUP := preload("res://Scences/health_pickup.tscn")
 
 @export var drop_chance: float = 0.25

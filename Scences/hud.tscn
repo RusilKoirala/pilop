@@ -6,8 +6,8 @@
 script = ExtResource("1_8srpt")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1735902239]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 152.0
+offset_bottom = 85.0
 
 [node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1350668755]
 layout_mode = 2
@@ -27,3 +27,4 @@ value = 8.0
 [node name="WaveLabel" type="Label" parent="Margin/VBox" unique_id=1592985104]
 layout_mode = 2
 text = "Wave 1"
+horizontal_alignment = 1
