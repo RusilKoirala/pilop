@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://ce3fwwmnnst7e"]
+
+[ext_resource type="Script" uid="uid://chpeaekd6rp1v" path="res://Scripts/main_menu.gd" id="1_0r7fp"]
+[ext_resource type="Texture2D" uid="uid://bcpnkhbvaccsx" path="res://Assets/image.jpeg" id="1_vcncd"]
+[ext_resource type="FontFile" uid="uid://c5j722fpoxeq5" path="res://Assets/Fonts/Silkscreen-Bold.ttf" id="2_bold"]
+[ext_resource type="FontFile" uid="uid://iktr8gx236ug" path="res://Assets/Fonts/Silkscreen-Regular.ttf" id="3_reg"]
+[ext_resource type="AudioStream" uid="uid://7mkj48jj3u12" path="res://Assets/Audio/music_calm.wav" id="5_rxfvr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.356, 0.11, 1)
+border_width_bottom = 5
+border_color = Color(0.6, 0.18, 0.04, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 10
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pressed"]
+content_margin_top = 13.0
+content_margin_bottom = 7.0
+bg_color = Color(0.85, 0.28, 0.07, 1)
+border_width_top = 3
+border_color = Color(0.5, 0.15, 0.03, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.5, 0.25, 1)
+border_width_bottom = 5
+border_color = Color(0.7, 0.24, 0.06, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 10
+shadow_color = Color(1, 0.45, 0.15, 0.45)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBox_focus"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_quit"]
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.12, 0.1, 0.12, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 5
+border_color = Color(1, 0.356, 0.11, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+corner_detail = 10
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[node name="MainMenu" type="CanvasLayer" unique_id=2121915800]
+script = ExtResource("1_0r7fp")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=595083783]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vcncd")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Dim" type="ColorRect" parent="." unique_id=418230571]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Title" type="Label" parent="." unique_id=730918264]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.22
+anchor_right = 0.5
+anchor_bottom = 0.22
+offset_left = -300.0
+offset_top = -50.0
+offset_right = 300.0
+offset_bottom = 50.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.6, 1)
+theme_override_colors/font_shadow_color = Color(0.6, 0.18, 0.04, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 72
+text = "PILOP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Title2" type="Label" parent="." unique_id=1056661819]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.22
+anchor_right = 0.5
+anchor_bottom = 0.22
+offset_left = -297.0
+offset_top = 14.440002
+offset_right = 303.0
+offset_bottom = 114.44
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.6, 1)
+theme_override_colors/font_shadow_color = Color(0.6, 0.18, 0.04, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.05, 0.03, 1)
+theme_override_constants/line_spacing = 2
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_reg")
+theme_override_font_sizes/font_size = 30
+text = "a game by rusil"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=869097892]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -130.0
+offset_top = -40.0
+offset_right = 130.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1877124109]
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_reg")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBox_normal")
+theme_override_styles/pressed = SubResource("StyleBox_pressed")
+theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1339123819]
+custom_minimum_size = Vector2(260, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.6, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.9, 0.8, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_reg")
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBox_quit")
+theme_override_styles/pressed = SubResource("StyleBox_pressed")
+theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "Quit"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=960050363]
+position = Vector2(578, 325)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1656668214]
+stream = ExtResource("5_rxfvr")
+volume_db = 21.723
+autoplay = true
+
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

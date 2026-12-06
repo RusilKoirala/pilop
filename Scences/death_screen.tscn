@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://bwnberm1hj45i"]
 
 [ext_resource type="Script" uid="uid://bdt33kfvuab2r" path="res://Scripts/death_screen.gd" id="1_i1003"]
+[ext_resource type="FontFile" uid="uid://c5j722fpoxeq5" path="res://Assets/Fonts/Silkscreen-Bold.ttf" id="2_bold"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jgqkg"]
-bg_color = Color(0, 0, 0, 0.69803923)
+bg_color = Color(0.12, 0, 0.02, 0.75)
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=619744744]
+layer = 10
 script = ExtResource("1_i1003")
 
 [node name="Panel" type="Panel" parent="." unique_id=1606633606]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -25,17 +28,32 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="VBox" type="VBoxContainer" parent="Panel/Center" unique_id=848686257]
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="Title" type="Label" parent="Panel/Center/VBox" unique_id=1610112322]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.25, 0.25, 1)
+theme_override_colors/font_shadow_color = Color(0.35, 0, 0.02, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 6
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 64
 text = "YOU DIED"
 horizontal_alignment = 1
 
 [node name="WaveText" type="Label" parent="Panel/Center/VBox" unique_id=1460110909]
 layout_mode = 2
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
 
 [node name="RestartBtn" type="Button" parent="Panel/Center/VBox" unique_id=1418027613]
+custom_minimum_size = Vector2(260, 56)
 layout_mode = 2
-text = "Restart"
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 24
+text = "Continue"

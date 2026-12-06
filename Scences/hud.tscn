@@ -2,29 +2,58 @@
 
 [ext_resource type="Script" uid="uid://bd5nvjcacvafu" path="res://Scences/hud.gd" id="1_8srpt"]
 
+[sub_resource type="StyleBoxFlat" id="hp_fill"]
+bg_color = Color(0.9, 0.18, 0.22, 1)
+border_width_bottom = 4
+border_color = Color(0.6, 0.08, 0.12, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="dash_fill"]
+bg_color = Color(0.3, 0.8, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [node name="hud" type="CanvasLayer" unique_id=663148731]
 script = ExtResource("1_8srpt")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=1735902239]
-offset_right = 152.0
-offset_bottom = 85.0
+offset_right = 280.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
 [node name="VBox" type="VBoxContainer" parent="Margin" unique_id=1350668755]
 layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
 
 [node name="HPBar" type="ProgressBar" parent="Margin/VBox" unique_id=2072703395]
+custom_minimum_size = Vector2(240, 26)
 layout_mode = 2
-min_value = 18.0
-max_value = 200.0
-value = 18.0
+mouse_filter = 2
+theme_override_styles/fill = SubResource("hp_fill")
+value = 100.0
+show_percentage = false
 
 [node name="DashBar" type="ProgressBar" parent="Margin/VBox" unique_id=2122899551]
+custom_minimum_size = Vector2(180, 10)
 layout_mode = 2
-min_value = 8.0
-max_value = 200.0
-value = 8.0
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/fill = SubResource("dash_fill")
+value = 100.0
+show_percentage = false
 
 [node name="WaveLabel" type="Label" parent="Margin/VBox" unique_id=1592985104]
 layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.75, 0.4, 1)
+theme_override_font_sizes/font_size = 22
 text = "Wave 1"
-horizontal_alignment = 1
