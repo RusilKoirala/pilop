@@ -44,6 +44,7 @@ func _refresh() -> void:
 	
 func _on_buy(key: String) -> void:
 	if GameData.buy(key):
+		Audio.play(&"buy")
 		_refresh()
 
 func _on_play() -> void:

@@ -37,5 +37,6 @@ func _grab(p) -> void:
 	if _taken:
 		return
 	_taken = true
+	Audio.play(&"heal")
 	p.health.heal(heal_amount)
 	queue_free()

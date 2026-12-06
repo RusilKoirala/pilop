@@ -13,6 +13,10 @@ const SHOOTER := preload("res://Scences/shooter.tscn")
 var wave := 0
 var _busy := false
 
+
+func _ready() -> void:
+	Audio.music(Audio.game_music)
+
 func _process(_delta: float) -> void:
 	if _busy:
 		return
@@ -36,6 +40,7 @@ func _next_wave()-> void:
 		return
 	wave += 1
 	wave_started.emit(wave)
+	Audio.announce_wave(wave)
 	for i in 2 + wave * 2:
 		var e := _pick_enemy().instantiate()
 		e.global_position = _spawn_point(player.global_position)

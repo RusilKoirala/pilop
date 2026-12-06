@@ -21,6 +21,7 @@ func _get_move(delta: float) -> Vector2:
 				_state = WINDUP
 				_timer = windup_time
 				sprite.modulate = Color(2, 0.5, 0.5)
+				Audio.play(&"windup")
 			return global_position.direction_to(target.global_position) * speed
 
 		WINDUP:
@@ -31,6 +32,8 @@ func _get_move(delta: float) -> Vector2:
 			return Vector2.ZERO
 		CHARGE:
 			if _timer <= 0.0 or get_slide_collision_count() > 0:
+				if get_slide_collision_count() > 0:
+					Audio.play(&"slam")
 				_state = REST
 				_timer = rest_time
 				sprite.modulate = Color.WHITE

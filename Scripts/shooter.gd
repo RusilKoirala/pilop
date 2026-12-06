@@ -36,6 +36,7 @@ func _get_move(delta: float) -> Vector2:
 func _shoot(dir: Vector2) -> void:
 	sprite.modulate = Color(0.6, 1.5, 2)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.2)
+	Audio.play(&"shoot")
 	var b := BULLET.instantiate()
 	b.global_position = global_position
 	b.velocity = dir * bullet_speed

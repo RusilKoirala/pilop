@@ -43,6 +43,7 @@ var _dash_cd_timer := 0.0
 
 var _base_sprite_scale := Vector2.ONE
 var _bob_time := 0.0
+var _step := 0
 
 func _physics_process(delta: float) -> void:
 	_update_aim()
@@ -79,6 +80,7 @@ func _ready() -> void:
 
 
 func _on_hurt(_amount: float, _source) -> void:
+	Audio.play(&"hurt")
 	DamageNumber.spawn(get_tree().current_scene,global_position, _amount, Color(1,0.9,0.3))
 	hurtbox.invulnerable = true
 	player_sprite.modulate = Color(1,0.4,0.4)
@@ -128,6 +130,7 @@ func _start_dash() -> void:
 		var to_mouse := get_global_mouse_position() - global_position
 		_dash_dir = to_mouse.normalized() if to_mouse.length() > 0.01 else Vector2.RIGHT
 	_is_dashing = true
+	Audio.play(&"dash")
 	_dash_timer = dash_duration
 	hurtbox.invulnerable = true
 	invulnerable = true
@@ -169,6 +172,10 @@ func _update_body_juice(delta: float, moving: bool)-> void:
 	var amp := 1.6 if moving else 0.8
 	_bob_time += delta*freq
 	player_sprite.position.y = sin(_bob_time) * amp
+	var s := int(_bob_time / PI)
+	if moving and s != _step:
+		Audio.play(&"step")
+	_step = s
 	
 func _update_attack(delta: float)-> void:
 	if _attack_cd > 0.0:
@@ -179,6 +186,7 @@ func _update_attack(delta: float)-> void:
 
 func _do_attack() -> void:
 	_attack_cd = attack_cooldown
+	Audio.play(&"swing")
 	attack_shape.set_deferred("disabled", false)
 	var tw := create_tween()
 	sprite_2d.rotation = _sword_base_rot - 0.8

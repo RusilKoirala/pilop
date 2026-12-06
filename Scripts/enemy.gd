@@ -60,12 +60,15 @@ func _on_hurt(_amount: float, source)-> void:
 	if source is Node2D:
 		_knockback = source.global_position.direction_to(global_position)* 250.0
 	sprite.modulate = Color(3,3,3)
+	Audio.play(&"hit")
 	DamageNumber.spawn(get_tree().current_scene,global_position, _amount, Color(1,0.9,0.3))
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.12)
 
 
 func _on_died() -> void:
 	GameData.add_gold(gold_value)
+	Audio.play(&"kill")
+	Audio.play(&"coin")
 	if randf() < drop_chance:
 		var p := PICKUP.instantiate()
 		p.global_position = global_position

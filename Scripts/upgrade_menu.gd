@@ -31,6 +31,7 @@ func open() -> void:
 		for c in b.pressed.get_connections():
 			b.pressed.disconnect(c.callable)
 		b.pressed.connect(func(): _pick(up))
+	Audio.play(&"upgrade_open")
 	show()
 	get_tree().paused = true
 	
@@ -38,6 +39,7 @@ func _pick(up)-> void:
 	var p = get_tree().get_first_node_in_group("player")
 	if p:
 		up.fn.call(p)
+	Audio.play(&"upgrade_pick")
 	hide()
 	get_tree().paused = false
 	chosen.emit()

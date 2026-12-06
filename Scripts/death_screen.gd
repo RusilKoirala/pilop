@@ -13,6 +13,8 @@ func _ready() -> void:
 	
 func show_death(wave: int)-> void:
 	GameData.end_run(wave)
+	Audio.music(null, 1.5)
+	Audio.play(&"death")
 	wave_text.text = "You have reached %d\nGold: %d" % [wave, GameData.gold]
 	show()
 	get_tree().paused = true
