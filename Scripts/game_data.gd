@@ -25,6 +25,7 @@ var gold := 0
 var best_wave := 0
 var run_gold := 0
 var perm := {}
+var daggers := false
 
 func _ready() -> void:
 	for k in PERM_COST:
@@ -69,6 +70,7 @@ func save_game() -> void:
 	cfg.set_value("meta", "gold", gold)
 	cfg.set_value("meta", "best_wave", best_wave)
 	cfg.set_value("meta", "perm", perm)
+	cfg.set_value("meta", "daggers", daggers)
 	cfg.save(SAVE_PATH)
 
 func load_game() -> void:
@@ -77,6 +79,7 @@ func load_game() -> void:
 		return
 	gold = cfg.get_value("meta", "gold", 0)
 	best_wave = cfg.get_value("meta", "best_wave", 0)
+	daggers = cfg.get_value("meta", "daggers", false)
 	var saved: Dictionary = cfg.get_value("meta", "perm", {})
 	for k in saved:
 		if perm.has(k):

@@ -35,6 +35,11 @@ var _dash_dir := Vector2.RIGHT
 
 var invulnerable := false
 
+const DAGGER := preload("res://Scripts/dagger.gd")
+
+@export var throw_cooldown: float = 1.1
+var _throw_cd := 0.0
+
 var _dash_cd_timer := 0.0
 @export var dash_cooldown: float = 0.6
 
@@ -49,6 +54,7 @@ func _physics_process(delta: float) -> void:
 	_update_aim()
 	_update_dash(delta)
 	_update_attack(delta)
+	_update_throw(delta)
 	_update_body_juice(delta, _get_move_input().length() > 0.1)
 	
 	if _is_dashing:
@@ -194,3 +200,28 @@ func _do_attack() -> void:
 	tw.tween_property(sprite_2d, "rotation", _sword_base_rot, 0.08)
 	await get_tree().create_timer(attack_duration).timeout
 	attack_shape.set_deferred("disabled", true)
+
+
+func _update_throw(delta: float) -> void:
+	if _throw_cd > 0.0:
+		_throw_cd -= delta
+		return
+	if GameData.daggers and Input.is_action_just_pressed("heavy_attack"):
+		_throw()
+
+func _throw() -> void:
+	_throw_cd = throw_cooldown
+	Audio.play(&"swing")
+	var dir := (get_global_mouse_position() - global_position).normalized()
+	if dir == Vector2.ZERO:
+		dir = Vector2.RIGHT
+	for a in [-0.15, 0.0, 0.15]:
+		var d := DAGGER.new()
+		d.global_position = global_position
+		d.velocity = dir.rotated(a) * 480.0
+		d.damage = attack_hitbox.damage * 0.6
+		d.source_node = self
+		get_tree().current_scene.add_child(d)
+
+func get_throw_ratio() -> float:
+	return clamp(1.0 - _throw_cd / throw_cooldown, 0.0, 1.0)

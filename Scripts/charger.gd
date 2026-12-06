@@ -13,6 +13,12 @@ var _timer := 0.0
 var _dir := Vector2.ZERO
 
 
+func make_elite() -> void:
+	super()
+	windup_time *= 0.6
+	charge_speed *= 1.3
+
+
 func _get_move(delta: float) -> Vector2:
 	_timer -= delta
 	match _state:

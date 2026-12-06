@@ -17,6 +17,9 @@ const PICKUP := preload("res://Scences/health_pickup.tscn")
 @export var drop_chance: float = 0.25
 @export var gold_value: int = 1
 @export var separation: float = 40.0
+@export var knockback_mult: float = 1.0
+
+var elite := false
 
 var target: Node2D
 var _knockback := Vector2.ZERO
@@ -57,11 +60,22 @@ func _push_away() -> Vector2:
 
 func _on_hurt(_amount: float, source)-> void:
 	if source is Node2D:
-		_knockback = source.global_position.direction_to(global_position)* 250.0
+		_knockback = source.global_position.direction_to(global_position)* 250.0 * knockback_mult
 	sprite.modulate = Color(3,3,3)
 	Audio.play(&"hit")
 	DamageNumber.spawn(get_tree().current_scene,global_position, _amount, Color(1,0.9,0.3))
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.12)
+
+func make_elite() -> void:
+	elite = true
+	scale *= 1.35
+	modulate = Color(1.6, 0.75, 1.7)
+	speed *= 1.25
+	gold_value *= 4
+	drop_chance = 0.6
+	knockback_mult = 0.5
+	health.set_max_health(health.max_health * 2.5)
+
 
 # just kill him and give coinnnn
 func _on_died() -> void:

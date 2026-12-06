@@ -8,6 +8,10 @@ signal wave_started(n: int)
 
 const CHARGER := preload("res://Scences/charger.tscn")
 const SHOOTER := preload("res://Scences/shooter.tscn")
+const BOSS := preload("res://Scences/boss.tscn")
+const WARNING := preload("res://Scripts/spawn_warning.gd")
+
+const BOSS_EVERY := 5
 
 
 var wave := 0
@@ -26,29 +30,86 @@ func _process(_delta: float) -> void:
 func _between_waves() -> void:
 	_busy = true
 	if wave > 0:
+		GameData.add_gold(wave * 2)
 		var menu = get_tree().current_scene.get_node_or_null("UpgradeMenu")
 		if menu:
 			menu.open()
 			await menu.chosen
-	await get_tree().create_timer(2.0).timeout
-	_next_wave()
+	await get_tree().create_timer(2.0, false).timeout
+	await _next_wave()
 	_busy = false
 
+
+func _player() -> Node2D:
+	var p := get_tree().get_first_node_in_group("player") as Node2D
+	if p == null or not p.visible:
+		return null
+	return p
+
+
 func _next_wave()-> void:
-	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player == null or not player.visible:
+	if _player() == null:
 		return
 	wave += 1
 	wave_started.emit(wave)
 	Audio.announce_wave(wave)
-	for i in 2 + wave * 2:
-		var e := _pick_enemy().instantiate()
-		e.global_position = _spawn_point(player.global_position)
-		e.speed *= 1.0 + wave * 0.04
-		e.add_to_group("enemies")
-		get_parent().add_child(e)
-		e.health.set_max_health(e.health.max_health * (1.0 + wave * 0.1))
-		e.health.current_health = e.health.max_health
+
+	if wave % BOSS_EVERY == 0:
+		var hud = get_tree().current_scene.get_node_or_null("hud")
+		if hud:
+			hud.toast("BOSS WAVE")
+		_spawn_at(BOSS, _spawn_point(_player().global_position), false, 40.0)
+		await get_tree().create_timer(1.5, false).timeout
+		for i in wave / BOSS_EVERY + 1:
+			if _player() == null:
+				return
+			_spawn_at(enemy_scene, _spawn_point(_player().global_position), false)
+		await get_tree().create_timer(0.8, false).timeout
+		return
+
+	var left := 2 + wave * 2
+	while left > 0:
+		var p := _player()
+		if p == null:
+			return
+		var group := mini(left, randi_range(2, 3 + wave / 3))
+		for i in group:
+			_spawn_at(_pick_enemy(), _spawn_point(p.global_position), _roll_elite())
+		left -= group
+		if left > 0:
+			await get_tree().create_timer(randf_range(2.0, 3.2), false).timeout
+	await get_tree().create_timer(0.8, false).timeout
+
+
+func _spawn_at(scene: PackedScene, pos: Vector2, elite: bool, size := 16.0) -> void:
+	var w := WARNING.new()
+	w.radius = size
+	if elite:
+		w.color = Color(0.9, 0.3, 1)
+	w.global_position = pos
+	get_parent().add_child(w)
+	await get_tree().create_timer(0.7, false).timeout
+	if not is_instance_valid(w):
+		return
+	w.queue_free()
+	if _player() == null:
+		return
+
+	var e := scene.instantiate()
+	e.global_position = pos
+	e.speed *= 1.0 + wave * 0.04
+	e.add_to_group("enemies")
+	get_parent().add_child(e)
+	e.health.set_max_health(e.health.max_health * (1.0 + wave * 0.1))
+	if elite:
+		e.make_elite()
+	e.health.current_health = e.health.max_health
+
+
+func _roll_elite() -> bool:
+	if wave < 4:
+		return false
+	return randf() < minf(0.12 + (wave - 4) * 0.03, 0.35)
 
 
 func _pick_enemy() -> PackedScene:
