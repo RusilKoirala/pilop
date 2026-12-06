@@ -20,10 +20,6 @@ config/icon="res://icon.png"
 GameData="*res://Scripts/game_data.gd"
 Audio="*res://Scences/audio.tscn"
 
-[gui]
-
-theme/custom="res://Themes/game_theme.tres"
-
 [display]
 
 window/stretch/mode="canvas_items"
@@ -32,6 +28,10 @@ window/stretch/aspect="expand"
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+
+[gui]
+
+theme/custom="res://Themes/game_theme.tres"
 
 [input]
 

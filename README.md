@@ -14,19 +14,24 @@ play in browser on itch.io
 
 btw i know how to make table in .md so pls dont count as ai
 
-| KEY         | what is doess |
-| ----------- | ------------- |
-| A/D         | walk          |
-| Space/Shift | DASHH         |
-| left clickk | hitt          |
+| KEY         | what is doess                       |
+| ----------- | ----------------------------------- |
+| WASD        | walk                                |
+| Space/Shift | DASHH                               |
+| left clickk | hitt                                |
+| right click | throw daggers (beat the boss first) |
 
 # whats in the gamee
 
-- there are many levels
-- three type of enemmies that will come after u
-- a cool sword to poke them
+- there are many INFITE WAVESS
+- three type of enemmies that will come after u + not counted those raged variants
+- a cool sword to poke them + its turns into shotgun
 - a shop to spend ur coins onn
 - health potion so you dont cry as a baby on 2nd WAVE
+- a boss so you can cry more
+- yes right click shoots pls clap for mee
+- RAGED enemies spawn to kill you (MY BESTT pART)
+- after every wave u get to upgrade (cuz u will cry if i didn't let u)
 
 # screenshots
 
