@@ -3,7 +3,7 @@ extends HitboxComponent
 var velocity := Vector2.ZERO
 var _life := 4.0
 
-
+# bullet made not have made weapon for it
 func _ready() -> void:
 	body_entered.connect(_on_body_entered)
 

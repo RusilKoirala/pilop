@@ -12,7 +12,6 @@ extends CharacterBody2D
 
 
 
-
 const PICKUP := preload("res://Scences/health_pickup.tscn")
 
 @export var drop_chance: float = 0.25
@@ -64,7 +63,7 @@ func _on_hurt(_amount: float, source)-> void:
 	DamageNumber.spawn(get_tree().current_scene,global_position, _amount, Color(1,0.9,0.3))
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.12)
 
-
+# just kill him and give coinnnn
 func _on_died() -> void:
 	GameData.add_gold(gold_value)
 	Audio.play(&"kill")
