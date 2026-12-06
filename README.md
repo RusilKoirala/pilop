@@ -8,7 +8,7 @@ i made it in godot 4 and it took longer than i thought LOL
 
 # PLAYY ITT
 
-play in browser on itch.io
+play in browser on itch.io https://rusilkoirala.itch.io/pilop
 
 # CONTROLS
 
